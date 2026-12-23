@@ -20,12 +20,17 @@ const posts = sortNewestFirst(await getCollection('blog')).slice(0, 6);
 ---
 
 <!doctype html>
-<!-- Without scripts this stays a plain page, with everything on it. -->
+<!-- Without scripts, or if ours fails to load, this is a plain page with everything on it. -->
 <html lang="en" class="plain">
   <head>
     <BaseHead title={`${profile.name}, software engineer in Waterford`} description={profile.intro} themeColor="#9fcbe0" />
     <script is:inline>
       document.documentElement.className = 'harbour';
+      // By this event the page's own script has either run or failed. If it failed, nothing could open the panels.
+      addEventListener('DOMContentLoaded', () => {
+        const root = document.documentElement;
+        if (!('ready' in root.dataset)) root.className = 'plain';
+      });
     </script>
   </head>
   <body>

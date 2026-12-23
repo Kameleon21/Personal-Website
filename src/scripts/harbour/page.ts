@@ -106,6 +106,7 @@ copy.addEventListener('click', async () => {
 const now = new Date();
 root.dataset.light = lightAt(sunAt(irishMinutes(now), now).altitude);
 show({ moveFocus: false });
+root.dataset.ready = ''; // index.astro falls back to the plain page without this
 
 async function launchScene() {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;

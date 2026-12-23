@@ -319,7 +319,7 @@ export function startScene({ calm, start, goTo }: Options): Scene {
   function moveWorld(t: number, step: number, ease: number) {
     world.sea.tide.value = t;
     for (const boat of world.boats) {
-      boat.lift += ((hover === boat.id ? 0.22 : 0) - boat.lift) * ease;
+      boat.lift += ((hover === boat.id ? 0.22 : 0) - boat.lift) * (calm ? 1 : ease);
       boat.deck.position.y = Math.sin(t * 1.1 + boat.phase) * 0.07 + boat.lift;
       boat.deck.rotation.z = Math.sin(t * 0.8 + boat.phase) * 0.022;
       boat.deck.rotation.x = Math.sin(t + boat.phase * 2) * 0.035;
@@ -358,7 +358,7 @@ export function startScene({ calm, start, goTo }: Options): Scene {
     const visiting = place === 'contact';
     if (visiting) {
       const turn = -1.15 - beamAngle; // towards the viewer, the short way round
-      beamAngle += Math.atan2(Math.sin(turn), Math.cos(turn)) * ease * 0.6;
+      beamAngle += Math.atan2(Math.sin(turn), Math.cos(turn)) * (calm ? 1 : ease * 0.6);
     } else if (!calm) beamAngle += step * 0.42;
     const strength = Math.max(light.darkness * 0.75, visiting ? 0.32 : 0) + flash * 0.7;
     world.beam.group.rotation.y = beamAngle;
