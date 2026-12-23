@@ -2,10 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { demoAlt, demoTitle, mediaPaths, missingMedia, type Demo } from './projects';
-
-const terminal: Demo = { kind: 'terminal', src: 'oku', cwd: '~/oku', shell: 'zsh' };
-const device: Demo = { kind: 'device', src: 'tramly', host: 'tramly-theta.vercel.app', device: 'iPhone' };
+import { mediaPaths, missingMedia } from './projects';
 
 describe('mediaPaths', () => {
   test('derives all three files under the base', () => {
@@ -40,18 +37,5 @@ describe('missingMedia', () => {
   test('the shipped demos have all their media', () => {
     const publicMedia = join(import.meta.dir, '../../public/media');
     for (const src of ['tokenlens', 'oku', 'tramly']) expect(missingMedia(src, publicMedia)).toEqual([]);
-  });
-});
-
-describe('demo chrome', () => {
-  test('title depends on kind', () => {
-    expect(demoTitle(terminal)).toEqual({ main: '~/oku', sub: 'zsh' });
-    expect(demoTitle(device)).toEqual({ main: 'tramly-theta.vercel.app', sub: 'iPhone' });
-  });
-
-  test('default alt depends on kind, explicit alt wins', () => {
-    expect(demoAlt(terminal, 'Oku')).toBe('Screen recording of Oku running in a terminal');
-    expect(demoAlt(device, 'Tramly')).toBe('Screen recording of Tramly on iPhone');
-    expect(demoAlt({ ...device, alt: 'Custom' }, 'Tramly')).toBe('Custom');
   });
 });

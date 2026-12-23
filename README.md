@@ -1,134 +1,40 @@
-# Personal Portfolio Website
+# Kamil Rogozinski's website
 
-A modern, responsive portfolio website built with Astro, TailwindCSS, and TypeScript. View it live at [https://kameleon21.github.io/Personal-Website/].
+A small 3D harbour on Ireland's south-east coast. Each building is a section and each boat is a project.
+Live at <https://kameleon21.github.io/Personal-Website/>.
 
-## 🚀 Features
+## How the home page works
 
-- **Modern Stack**: Built with Astro for optimal performance and TailwindCSS for styling
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Performance Optimized**:
-  - Automatic asset compression
-  - Minimal JavaScript usage
-  - Optimized images and assets
-- **Smooth Animations**: Custom animations for enhanced user experience
-- **Blog Ready**: Pre-configured blog section (coming soon)
-- **Type Safe**: Built with TypeScript for better development experience
+- **It is ordinary HTML first.** `src/pages/index.astro` renders every section. Without scripts, or after pressing
+  "Read as a plain page", it is a normal scrolling page.
+- **The address decides what is open.** `#oku` opens Oku's panel, so the Back button and shared links work.
+  `src/scripts/harbour/page.ts` does this.
+- **The 3D is an extra.** `scene.ts` loads after the page has painted. If there is no graphics chip, data saver is on, or
+  the scene fails, a still picture of the harbour stays and everything else works the same.
+- **The light is real.** `src/lib/daylight.ts` works out how high the sun is over Waterford.
 
-## 🛠️ Tech Stack
+## Common changes
 
-- [Astro](https://astro.build) - Static Site Generator
-- [TailwindCSS](https://tailwindcss.com) - Styling
-- [TypeScript](https://www.typescriptlang.org/) - Type Safety
-- [GitHub Actions](https://github.com/features/actions) - CI/CD
-- [GitHub Pages](https://pages.github.com/) - Hosting
+| To change | Edit |
+| --- | --- |
+| Projects | `src/data/work.json`, then give the new boat a place in `src/lib/moorings.ts` (a test reminds you) |
+| Jobs and education | `src/data/career.ts` |
+| Name, links, introduction, skills | `src/lib/profile.ts` |
+| Recordings of projects | `public/media/<name>.webm`, `.mp4` and `-poster.jpg` |
+| Boats, houses and hills | `src/scripts/harbour/world.ts` |
 
-## � Project Structure
+Write a blog post with `bun run new-post`. Posts are Markdown files in `src/content/blog`.
 
-```
-/
-├── src/
-│   ├── assets/         # Static assets (images, etc.)
-│   ├── components/     # Reusable Astro components
-│   ├── content/        # Blog content (markdown)
-│   ├── data/          # Static data files
-│   ├── layouts/       # Page layouts
-│   ├── pages/         # Page components
-│   ├── scripts/       # Client-side JavaScript
-│   ├── styles/        # Global styles and CSS
-│   └── utils/         # Utility functions
-├── public/            # Static files
-└── package.json       # Project dependencies
+## Running it
+
+Needs [Bun](https://bun.sh).
+
+```bash
+bun install
+bun run dev      # http://localhost:4321/Personal-Website/
+bun test
+bun run build
 ```
 
-## 🚀 Getting Started
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Kameleon21/Personal-Website.git
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Build for production:
-
-   ```bash
-   npm run build
-   ```
-
-## 🔧 Configuration
-
-- `astro.config.mjs` - Astro configuration
-- `tailwind.config.cjs` - TailwindCSS configuration
-- `.github/workflows/deploy.yml` - GitHub Actions deployment workflow
-
-## 🎨 Customization
-
-### Typography
-
-- Uses Merriweather for headings
-- Uses Funnel Sans for body text
-- Custom utility classes for typography in `src/styles/global.css`
-
-### Colors
-
-- Primary gradient: Blue to Purple
-- Accent colors: Indigo
-- Text colors: Gray scale
-
-### Components
-
-- Responsive navigation with hamburger menu
-- Animated hero section
-- Blog section (ready for content)
-- Contact form
-- Work showcase
-
-## 📱 Mobile Optimization
-
-- Touch-friendly navigation
-- Optimized typography for mobile screens
-- Proper spacing and padding for mobile devices
-- Improved touch targets (44px minimum)
-
-## 🚀 Deployment
-
-The site automatically deploys to GitHub Pages when pushing to the master branch. The deployment process:
-
-1. Builds the site using Astro
-2. Optimizes and compresses assets
-3. Deploys to GitHub Pages
-4. Available at kamilrogozinski.github.io/Personal-Website
-
-## 🔍 SEO
-
-- Proper meta tags
-- Semantic HTML structure
-- Optimized for search engines
-- Fast loading times
-
-## � Performance Optimizations
-
-- CSS and JavaScript minification
-- Image optimization
-- Lazy loading for images
-- Minimal JavaScript usage
-- Asset compression
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests.
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+Every pull request is tested and built. Merging to `Master` deploys to GitHub Pages
+(`.github/workflows/deploy.yml`).

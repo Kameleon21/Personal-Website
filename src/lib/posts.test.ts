@@ -21,8 +21,8 @@ describe('postUrl', () => {
 
 describe('ogImageFor', () => {
   test('falls back to the site card', () => {
-    expect(ogImageFor({}, base)).toBe('/Personal-Website/og-image.png');
-    expect(ogImageFor({ image: '' }, base)).toBe('/Personal-Website/og-image.png');
+    expect(ogImageFor({}, base)).toBe('/Personal-Website/og-image.jpg');
+    expect(ogImageFor({ image: '' }, base)).toBe('/Personal-Website/og-image.jpg');
   });
   test('uses the post image, based', () => {
     expect(ogImageFor({ image: '/media/oku-v0-16/cover.png' }, base)).toBe('/Personal-Website/media/oku-v0-16/cover.png');

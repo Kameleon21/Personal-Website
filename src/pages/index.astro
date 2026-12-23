@@ -1,22 +1,149 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Experience from '../components/Experience.astro';
-import MyWork from '../components/MyWork.astro';
-import Stack from '../components/Stack.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import '@fontsource/overlock/latin-400.css';
+import '@fontsource/overlock/latin-700.css';
+import '@fontsource/overlock/latin-900.css';
+import '../styles/harbour.css';
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Panel from '../components/harbour/Panel.astro';
+import ProjectPanel from '../components/harbour/ProjectPanel.astro';
+import { career } from '../data/career';
+import { hullOf } from '../lib/moorings';
+import { formatDate, postUrl, readingTime, sortNewestFirst } from '../lib/posts';
+import { profile } from '../lib/profile';
+import { getProjects } from '../lib/projects-collection';
+import { hrefFor, withBase } from '../lib/routes';
+
+const projects = await getProjects();
+const posts = sortNewestFirst(await getCollection('blog')).slice(0, 6);
 ---
 
-<Layout>
-  <Header />
-  <main class="w-full">
-    <Hero />
-    <Experience />
-    <MyWork />
-    <Stack />
-    <Contact />
-  </main>
-  <Footer />
-</Layout>
+<!doctype html>
+<!-- Without scripts this stays a plain page, with everything on it. -->
+<html lang="en" class="plain">
+  <head>
+    <BaseHead title={`${profile.name}, software engineer in Waterford`} description={profile.intro} themeColor="#9fcbe0" />
+    <script is:inline>
+      document.documentElement.className = 'harbour';
+    </script>
+  </head>
+  <body>
+    <div class="still"></div>
+    <canvas id="scene" tabindex="-1" aria-hidden="true"></canvas>
+
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Background</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+      <header class="intro" id="harbour">
+        <h1>{profile.name}</h1>
+        <p>{profile.intro}</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Work with me</a>
+          <a class="btn alt" href="#projects">See my projects</a>
+        </div>
+      </header>
+      <div id="signs"></div>
+
+      <Panel id="about" title="Hello, I'm Kamil">
+        <p class="lead">
+          I'm a software engineer. By day I work at Citi in Dublin, building the services behind the screens and often
+          the screens too.
+        </p>
+        <p>
+          In my own time I make things I want to use. That's how I ended up with a book tracker in my terminal and an app
+          that tells me whether to run for the tram.
+        </p>
+        <p>
+          I live in Waterford, on Ireland's south-east coast. I speak Polish and English, and I read most evenings.
+        </p>
+        <div class="item" id="stack">
+          <h3>What I work with</h3>
+          <p>{profile.stack.join(', ')}.</p>
+        </div>
+      </Panel>
+
+      <Panel id="experience" title="How I got here">
+        {
+          career.map((step) => (
+            <div class="item">
+              <p class="quiet">{step.when}</p>
+              <h3>{step.what}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </Panel>
+
+      <Panel id="projects" title="What I've built">
+        <p class="lead harbour-only">Each boat is a project. Pick one to go aboard.</p>
+        <ul class="boats harbour-only">
+          {
+            projects.map((project) => (
+              <li>
+                <a href={`#${project.id}`} style={`--hull:${hullOf(project.id)}`}>
+                  <strong>{project.name}</strong>
+                  {project.line}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </Panel>
+      {projects.map((project, i) => <ProjectPanel project={project} next={projects[(i + 1) % projects.length]} />)}
+
+      <Panel id="writing" title="Notes from the bookshop">
+        <p class="lead">What I'm learning, and what I think about it.</p>
+        <ul class="posts">
+          {
+            posts.map((post) => (
+              <li>
+                <a href={postUrl(post.slug)}>
+                  <strong>{post.data.title}</strong>
+                  <span class="quiet">
+                    {formatDate(post.data.pubDate)}, {readingTime(post.body)} minute read
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="more"><a href={hrefFor('/blog')}>All posts</a> <a href={withBase('/rss.xml')}>RSS feed</a></p>
+      </Panel>
+
+      <Panel id="contact" title="Work with me">
+        <p class="lead">Got a role, a project, or a problem you think I'd enjoy? Tell me about it.</p>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <button class="btn harbour-only" type="button" data-copy={profile.email} aria-live="polite">Copy email address</button>
+        <div class="item">
+          <h3>Or write to me here</h3>
+          <ContactForm />
+        </div>
+        <div class="item">
+          <h3>Elsewhere</h3>
+          <p class="more">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </div>
+      </Panel>
+    </main>
+
+    <div class="time">
+      <output id="clock" for="hour"></output>
+      <input id="hour" type="range" min="0" max="1439" step="5" aria-label="Time of day in Waterford" />
+      <button id="now" type="button" hidden>Now</button>
+    </div>
+    <button class="toggle" id="toggle" type="button" hidden>Read as a plain page</button>
+
+    <script>
+      import '../scripts/harbour/page';
+    </script>
+  </body>
+</html>

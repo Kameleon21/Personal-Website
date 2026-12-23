@@ -9,16 +9,21 @@
 export const BASE: string = import.meta.env?.BASE_URL ?? '/';
 
 /** Home-page sections, reached as anchors on `/`. */
-export const SECTIONS = ['experience', 'projects', 'stack', 'contact'] as const;
+export const SECTIONS = ['about', 'experience', 'projects', 'stack', 'contact'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export type Route = '/' | '/blog' | `/${Section}`;
 
 /** Every route a visitor can land on, in 404 did-you-mean order. */
-export const ROUTES: Route[] = ['/', '/blog', '/projects', '/experience', '/stack', '/contact'];
+export const ROUTES: Route[] = ['/', '/blog', '/projects', '/experience', '/about', '/stack', '/contact'];
 
-/** Header nav, left to right. `/contact` gets its own button. */
-export const NAV_ROUTES: Route[] = ['/experience', '/projects', '/stack', '/blog'];
+/** Header nav, left to right, in the harbour's words. `/contact` gets its own button. */
+export const NAV: { label: string; route: Route }[] = [
+  { label: 'About', route: '/about' },
+  { label: 'Background', route: '/experience' },
+  { label: 'Projects', route: '/projects' },
+  { label: 'Writing', route: '/blog' },
+];
 
 const isSection = (route: string): route is `/${Section}` => (SECTIONS as readonly string[]).includes(route.slice(1));
 

@@ -1,57 +1,71 @@
 {
-  "deployments": [
+  "projects": [
     {
-      "repo": "tokenlens/",
-      "kind": "open source",
+      "id": "tokenlens",
       "name": "Tokenlens",
-      "desc": "See what your coding agents actually cost. A terminal dashboard for token usage and estimated spend across agents and models, with date filters, period comparisons, cached reports, themes, and JSON/CSV/SVG/PNG exports.",
-      "tags": ["Go", "Bubble Tea", "TUI", "ccusage"],
-      "demo": { "kind": "terminal", "src": "tokenlens", "cwd": "~/tokenlens", "shell": "zsh" },
+      "kind": "Open source, Go",
+      "line": "Shows what your coding agents actually cost.",
+      "text": "A terminal dashboard for token usage and estimated spend across agents and models, with date filters, period comparisons, themes and exports.",
+      "tags": ["Go", "Bubble Tea", "ccusage"],
+      "demo": {
+        "src": "tokenlens",
+        "alt": "Screen recording of Tokenlens running in a terminal"
+      },
       "links": [
-        { "label": "view source →", "href": "https://github.com/Kameleon21/tokenlens" }
+        { "label": "See the code", "href": "https://github.com/Kameleon21/tokenlens" }
       ]
     },
     {
-      "repo": "oku/",
-      "kind": "open source",
+      "id": "oku",
       "name": "Oku",
-      "desc": "A book tracker that lives in your terminal. Manage a Hardcover reading library with lazygit-style modal panels, discovery search across books, authors and genres, and density modes. Built for devs who live in tmux.",
-      "tags": ["Go", "Bubble Tea", "Lip Gloss", "TUI"],
-      "demo": { "kind": "terminal", "src": "oku", "cwd": "~/oku", "shell": "zsh" },
+      "kind": "Open source, Go",
+      "line": "A book tracker that lives in your terminal.",
+      "text": "Manage a Hardcover reading library from the keyboard: search books, log pages, and see when you will finish the one you are on.",
+      "tags": ["Go", "Bubble Tea", "Lip Gloss"],
+      "demo": {
+        "src": "oku",
+        "alt": "Screen recording of Oku running in a terminal"
+      },
       "links": [
-        { "label": "view source →", "href": "https://github.com/Kameleon21/oku" }
+        { "label": "See the code", "href": "https://github.com/Kameleon21/oku" }
       ]
     },
     {
-      "repo": "tramly/",
-      "kind": "pwa",
+      "id": "tramly",
       "name": "Tramly",
-      "desc": "Dublin's Luas, answered before you leave the door. Live trams on a map and a \"can I catch it?\" verdict that weighs your walk against the next arrival. It also plans journeys across the Red and Green lines and tells you when walking or a Dublin Bike gets you there sooner. Works offline once installed.",
-      "tags": ["Next.js", "React", "Mapbox GL", "PWA"],
-      "demo": { "kind": "device", "src": "tramly", "host": "tramly-theta.vercel.app", "device": "iPhone", "alt": "Screen recording of Tramly on a phone: live trams, a stop's catch verdicts and a planned journey" },
+      "kind": "Web app, Next.js",
+      "line": "Tells you if you can catch the next Luas.",
+      "text": "Live Dublin trams on a map, weighed against your walk to the stop. It plans journeys, knows when a Dublin Bike is quicker, and works offline once installed.",
+      "tags": ["Next.js", "React", "Mapbox GL"],
+      "demo": {
+        "src": "tramly",
+        "alt": "Screen recording of Tramly on a phone: live trams, a stop's catch verdicts and a planned journey"
+      },
       "links": [
-        { "label": "view live →", "href": "https://tramly-theta.vercel.app" }
+        { "label": "Open Tramly", "href": "https://tramly-theta.vercel.app" }
       ]
     },
     {
-      "repo": "firstdevjob/",
-      "kind": "platform",
+      "id": "firstdevjob",
       "name": "FirstDevJob",
-      "desc": "The job board Ireland's junior devs were missing. Curated listings that link straight to applications — no account needed to browse. Anonymous submissions, Google OAuth via Clerk, email notifications, audit trails.",
-      "tags": ["TypeScript", "Clerk", "OAuth", "Full-stack"],
+      "kind": "Web platform, TypeScript",
+      "line": "The job board Ireland's junior developers were missing.",
+      "text": "Curated listings that link straight to the application, with no account needed to browse.",
+      "tags": ["TypeScript", "Clerk", "OAuth"],
       "links": [
-        { "label": "view live →", "href": "https://www.first-dev-job.com/" },
-        { "label": "view source →", "href": "https://github.com/Kameleon21/firstdevjob" }
+        { "label": "Visit FirstDevJob", "href": "https://www.first-dev-job.com/" },
+        { "label": "See the code", "href": "https://github.com/Kameleon21/firstdevjob" }
       ]
     },
     {
-      "repo": "ce-equipment/",
-      "kind": "client work",
+      "id": "ce-equipment",
       "name": "CE Equipment",
-      "desc": "B2B consulting website built for speed. Responsive, high-performance and maintainable — deployed and optimised for fast load times using modern web practices.",
+      "kind": "Client site, Astro",
+      "line": "A fast site for a CE marking consultancy.",
+      "text": "A business site for specialists who help manufacturers bring compliant machinery to the EU market. Built to load quickly and be easy to maintain.",
       "tags": ["Astro", "React", "Tailwind"],
       "links": [
-        { "label": "case study →", "href": "https://ceequipmentsolutions.com/" }
+        { "label": "Visit the site", "href": "https://ceequipmentsolutions.com/" }
       ]
     }
   ]

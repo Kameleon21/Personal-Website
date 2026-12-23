@@ -17,41 +17,36 @@ const blogCollection = defineCollection({
 
 const PUBLIC_MEDIA = resolve('public/media');
 
-const demoBase = {
+const demo = z.object({
   src: z.string().superRefine((src, ctx) => {
     const missing = missingMedia(src, PUBLIC_MEDIA);
     if (missing.length) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing in public/media: ${missing.join(', ')}` });
     }
   }),
-  alt: z.string().optional(),
-};
+  /** What the recording shows, for people who can't see it. */
+  alt: z.string(),
+});
 
 // Projects render newest first, in file order; `order` keeps that explicit
 // because collection order is not guaranteed.
 const projectsCollection = defineCollection({
   loader: file('src/data/work.json', {
     parser: (text) =>
-      JSON.parse(text).deployments.map((project: { repo: string }, order: number) => ({
-        id: project.repo.replace(/\/$/, ''),
-        order,
-        ...project,
-      })),
+      JSON.parse(text).projects.map((project: { id: string }, order: number) => ({ order, ...project })),
   }),
   schema: z.object({
     order: z.number(),
-    repo: z.string(),
-    kind: z.string(),
     name: z.string(),
-    desc: z.string(),
+    /** `Open source, Go` */
+    kind: z.string(),
+    /** One sentence: what it does. */
+    line: z.string(),
+    text: z.string(),
     tags: z.array(z.string()),
-    demo: z
-      .discriminatedUnion('kind', [
-        z.object({ kind: z.literal('terminal'), cwd: z.string(), shell: z.string(), ...demoBase }),
-        z.object({ kind: z.literal('device'), host: z.string(), device: z.string(), ...demoBase }),
-      ])
-      .optional(),
-    links: z.array(z.object({ label: z.string(), href: z.string().url() })),
+    demo: demo.optional(),
+    /** The first link is the main button. */
+    links: z.array(z.object({ label: z.string(), href: z.string().url() })).min(1),
   }),
 });
 

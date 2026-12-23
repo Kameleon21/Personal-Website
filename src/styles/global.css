@@ -11,8 +11,9 @@
 
   body {
     @apply font-sans antialiased;
-    background-color: #f7f5f0;
-    color: #1a1712;
+    background-color: #fffdf6;
+    color: #14283a;
+    font-size: 17px;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -26,154 +27,30 @@
   .node-card {
     @apply bg-white border-2 border-ink rounded-xl shadow-offset;
   }
-  .node-card-hover {
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .node-card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 6px 8px 0 rgba(26, 23, 18, 0.18);
-  }
-
   /* Dark title bar for cards (terminal / diff headers) */
   .dark-bar {
     @apply flex items-center gap-2.5 bg-ink text-paper;
   }
 
-  /* Section header row */
-  .section-head {
-    @apply flex flex-wrap items-baseline gap-x-3.5 gap-y-1 border-b-2 border-ink pb-3 mb-7;
-  }
   .section-label {
     @apply font-mono text-[11px] text-accent tracking-[0.12em];
   }
 
   /* Nav link */
   .nav-route {
-    @apply font-mono text-xs text-ink px-3 py-1.5 rounded-md transition-colors;
+    @apply font-bold text-[17px] text-ink px-3 py-1.5 rounded-md;
   }
-  .nav-route:hover {
+  .nav-route:hover,
+  .nav-route[aria-current] {
     @apply bg-ink text-paper;
   }
 
-  /* Animated dashed vertical connector */
-  .connector-v {
-    width: 2px;
-    background: repeating-linear-gradient(to bottom, #3c3a34 0 8px, transparent 8px 16px);
-    animation: dash 1.2s linear infinite;
-  }
-
-  /* Retoned legacy classes (blog still uses these) */
-  .brutal-link {
-    @apply text-ink no-underline transition-colors duration-150;
-  }
-  .brutal-link:hover {
-    @apply text-accent;
-  }
-
-  .brutal-card {
-    background: #ffffff;
-    border: 2px solid #1a1712;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 4px 4px 0 rgba(26, 23, 18, 0.12);
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .brutal-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 6px 8px 0 rgba(26, 23, 18, 0.18);
-  }
-
-  .brutal-tag {
-    @apply text-[10px] font-mono px-2.5 py-1 rounded-full;
-    border: 1px solid #1a1712;
-    color: #1a1712;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .brutal-tag:hover {
-    color: #c2401b;
-    border-color: #c2401b;
-  }
-
-  .brutal-input {
-    @apply w-full px-4 py-3 font-mono text-sm rounded-lg;
-    background: #ffffff;
-    border: 2px solid #1a1712;
-    color: #1a1712;
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  .brutal-input::placeholder {
-    color: #8a8578;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-  }
-  .brutal-input:focus {
-    border-color: #c2401b;
-  }
-
-  .brutal-hr {
-    border: none;
-    height: 1px;
-    background: #d8d4c8;
-  }
-}
-
-/* ── Dot grid background ── */
-.dot-grid {
-  background-image: radial-gradient(circle, #d8d4c8 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* ── Keyframes ── */
-@keyframes pulse-ring {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 221, 143, 0.5); }
-  50% { box-shadow: 0 0 0 6px rgba(63, 221, 143, 0); }
-}
-.pulse-ring {
-  animation: pulse-ring 2.4s ease-out infinite;
-}
-
-@keyframes dash {
-  to { background-position-y: -16px; }
-}
-
-/* ── Reveal animation (stepped) — kept for blog pages ── */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  will-change: auto;
-}
-.reveal[data-delay="1"] { transition-delay: 80ms; }
-.reveal[data-delay="2"] { transition-delay: 160ms; }
-.reveal[data-delay="3"] { transition-delay: 240ms; }
-.reveal[data-delay="4"] { transition-delay: 320ms; }
-
-/* ── Section scan line — kept for blog pages ── */
-.section-scan {
-  height: 1px;
-  background: linear-gradient(to right, #d8d4c8 92%, #c2401b 100%);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-.section-scan.scanned {
-  transform: scaleX(1);
-  will-change: auto;
 }
 
 /* ── Selection ── */
 ::selection {
-  background: #c2401b;
-  color: #f7f5f0;
+  background: #c8372d;
+  color: #fffdf6;
 }
 
 /* ── Scrollbar ── */
@@ -182,18 +59,18 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f5f0;
+  background: #fffdf6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d8d4c8;
+  background: #d9dcd6;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c2401b;
+  background: #c8372d;
 }
 
 /* ── Focus ── */
 *:focus-visible {
-  outline: 2px solid #c2401b;
+  outline: 2px solid #c8372d;
   outline-offset: 2px;
 }
 
@@ -205,23 +82,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
-  }
-
-  .section-scan {
-    transform: scaleX(1);
-    transition: none;
-    will-change: auto;
-  }
-
-  .pulse-ring,
-  .connector-v {
-    animation: none;
   }
 }

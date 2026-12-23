@@ -2,7 +2,7 @@ import { profile } from './profile';
 import { BASE, withBase } from './routes';
 
 export const DEFAULT_AUTHOR = profile.name;
-export const DEFAULT_OG_IMAGE = '/og-image.png';
+export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
 type Dated = { data: { pubDate: Date } };
 

@@ -3,21 +3,12 @@ import { join } from 'node:path';
 import { BASE, withBase } from './routes';
 
 /**
- * Project demos: a looping screen recording on the project card.
- *
- * A terminal demo is a TUI recorded in a shell and gets window chrome with a
- * cwd / shell title. A device demo is a recording of an app on a device
- * (e.g. a PWA on an iPhone) and gets a plain frame labelled with the device.
+ * Project demos: a looping screen recording in the project's panel.
  *
  * Every demo `src` maps to three files in `public/media`: a webm, an mp4
  * fallback and a poster frame. The content schema checks they exist, so a
- * missing recording fails the build instead of shipping a broken card.
+ * missing recording fails the build instead of shipping a broken panel.
  */
-
-type DemoBase = { src: string; alt?: string };
-export type TerminalDemo = DemoBase & { kind: 'terminal'; cwd: string; shell: string };
-export type DeviceDemo = DemoBase & { kind: 'device'; host: string; device: string };
-export type Demo = TerminalDemo | DeviceDemo;
 
 export const MEDIA_DIR = 'media';
 
@@ -43,18 +34,4 @@ export function mediaPaths(src: string, base = BASE) {
 /** Media files for `src` that are missing from `mediaDir` (e.g. `public/media`). */
 export function missingMedia(src: string, mediaDir: string): string[] {
   return Object.values(mediaFiles(src)).filter((file) => !existsSync(join(mediaDir, file)));
-}
-
-/** Title shown in the card's top bar. */
-export function demoTitle(demo: Demo): { main: string; sub: string } {
-  return demo.kind === 'terminal'
-    ? { main: demo.cwd, sub: demo.shell }
-    : { main: demo.host, sub: demo.device };
-}
-
-export function demoAlt(demo: Demo, projectName: string): string {
-  if (demo.alt) return demo.alt;
-  return demo.kind === 'terminal'
-    ? `Screen recording of ${projectName} running in a terminal`
-    : `Screen recording of ${projectName} on ${demo.device}`;
 }

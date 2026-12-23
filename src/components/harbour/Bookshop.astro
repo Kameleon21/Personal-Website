@@ -1,0 +1,26 @@
+---
+/** The bookshop from the harbour, in the light over Waterford right now. Decoration for the blog. */
+---
+
+<div class="bookshop" aria-hidden="true"></div>
+
+<script>
+  import { irishMinutes, lightAt, sunAt } from '../../lib/daylight';
+
+  const now = new Date();
+  document.documentElement.dataset.light = lightAt(sunAt(irishMinutes(now), now).altitude);
+</script>
+
+<style>
+  .bookshop {
+    height: clamp(170px, 25vw, 330px);
+    border-bottom: 2px solid #14283a;
+    background: #9fcbe0 url('../../assets/harbour/bookshop-day.jpg') center / cover no-repeat;
+  }
+  :global([data-light='dusk']) .bookshop {
+    background-image: url('../../assets/harbour/bookshop-dusk.jpg');
+  }
+  :global([data-light='night']) .bookshop {
+    background-image: url('../../assets/harbour/bookshop-night.jpg');
+  }
+</style>

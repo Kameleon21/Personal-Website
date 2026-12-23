@@ -22,7 +22,7 @@ const tocHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
       class="sticky top-24 w-60 max-h-[calc(100vh-8rem)] overflow-y-auto"
       aria-label="Table of contents"
     >
-      <h2 class="font-mono text-[11px] font-bold text-faint tracking-[0.12em] mb-4">
+      <h2 class="font-black text-lg text-ink mb-3">
         On this page
       </h2>
       <ul class="space-y-2">
@@ -31,7 +31,7 @@ const tocHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
             <a
               href={`#${heading.slug}`}
               class={`
-                toc-link block font-mono text-xs transition-colors duration-150
+                toc-link block text-base leading-snug transition-colors duration-150
                 ${heading.depth === 3 ? 'pl-4' : ''}
                 text-muted hover:text-accent
               `}

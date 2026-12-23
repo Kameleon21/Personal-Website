@@ -3,14 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getProjects } from '../lib/projects-collection';
-import { projectsSummary, version } from '../lib/profile';
+import { deploymentsLine, version } from '../lib/profile';
 
 import { hrefFor } from '../lib/routes';
 
 const home = hrefFor('/');
 const projects = hrefFor('/projects');
 const blog = hrefFor('/blog');
-const projectsNode = projectsSummary(await getProjects());
+const deployments = deploymentsLine(await getProjects());
 ---
 
 <Layout
@@ -56,7 +56,7 @@ const projectsNode = projectsSummary(await getProjects());
           <a class="nn nn-link" data-n="proj" href={projects} tabindex="-1">
             <div class="nn-label">SVC / PROJECTS</div>
             <div class="nn-title">/projects</div>
-            <div class="nn-status text-ghgreen">● 200 · {projectsNode.title}</div>
+            <div class="nn-status text-ghgreen">● 200 · {deployments}</div>
           </a>
           <a class="nn nn-link" data-n="blog" href={blog} tabindex="-1">
             <div class="nn-label">SVC / BLOG</div>
@@ -115,9 +115,9 @@ const projectsNode = projectsSummary(await getProjects());
 <style>
   .path-chip {
     font: 13px 'JetBrains Mono', monospace;
-    color: #1a1712;
+    color: #14283a;
     background: #fff;
-    border: 1px solid #d8d4c8;
+    border: 1px solid #d9dcd6;
     border-radius: 4px;
     padding: 1px 6px;
     word-break: break-all;
@@ -132,22 +132,22 @@ const projectsNode = projectsSummary(await getProjects());
     font-weight: 700;
     font-size: 15px;
     color: #fff;
-    background: #c2401b;
-    border: 2px solid #1a1712;
+    background: #c8372d;
+    border: 2px solid #14283a;
     border-radius: 9px;
-    box-shadow: 6px 6px 0 rgba(26, 23, 18, 0.15);
+    box-shadow: 6px 6px 0 rgba(20, 40, 58, 0.15);
     transition: transform 0.12s, box-shadow 0.12s, background-color 0.15s;
   }
-  .btn-retry:hover { background: #1a1712; }
+  .btn-retry:hover { background: #14283a; }
   .btn-retry:active {
     transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 rgba(26, 23, 18, 0.2);
+    box-shadow: 2px 2px 0 rgba(20, 40, 58, 0.2);
   }
   .btn-route {
     font: 700 12px 'JetBrains Mono', monospace;
     padding: 10px 14px;
     background: #fff;
-    border: 2px solid #1a1712;
+    border: 2px solid #14283a;
     border-radius: 8px;
     transition: background-color 0.15s, color 0.15s;
   }
@@ -156,7 +156,7 @@ const projectsNode = projectsSummary(await getProjects());
     font-weight: 400;
     color: #2da44e;
   }
-  .btn-route:hover { background: #1a1712; color: #f7f5f0; }
+  .btn-route:hover { background: #14283a; color: #fffdf6; }
   .btn-route:hover span { color: #3fdd8f; }
 
   /* ── Severed-cable diagram ──
@@ -185,15 +185,15 @@ const projectsNode = projectsSummary(await getProjects());
     width: 200px;
     padding: 12px 15px;
     background: #fff;
-    border: 2px solid #1a1712;
+    border: 2px solid #14283a;
     border-radius: 12px;
-    box-shadow: 4px 4px 0 rgba(26, 23, 18, 0.12);
+    box-shadow: 4px 4px 0 rgba(20, 40, 58, 0.12);
     transform: translate(-50%, -50%);
   }
   .nn-label {
     font: 9px 'JetBrains Mono', monospace;
     letter-spacing: 0.12em;
-    color: #c2401b;
+    color: #c8372d;
   }
   .nn-title {
     margin: 3px 0 4px;
@@ -207,36 +207,36 @@ const projectsNode = projectsSummary(await getProjects());
     margin-top: 6px;
     padding-top: 6px;
     font: 10px 'JetBrains Mono', monospace;
-    border-top: 1px dashed #d8d4c8;
+    border-top: 1px dashed #d9dcd6;
   }
   .nn-root {
     width: 190px;
     padding: 14px 12px;
     text-align: center;
-    color: #f7f5f0;
-    background: #1a1712;
-    box-shadow: 6px 6px 0 rgba(26, 23, 18, 0.15);
+    color: #fffdf6;
+    background: #14283a;
+    box-shadow: 6px 6px 0 rgba(20, 40, 58, 0.15);
   }
   .nn-link { transition: translate 0.15s, box-shadow 0.15s; }
   .nn-link:hover {
     translate: 0 -3px;
-    box-shadow: 6px 8px 0 rgba(26, 23, 18, 0.18);
+    box-shadow: 6px 8px 0 rgba(20, 40, 58, 0.18);
   }
   .nn-dead {
-    color: #6b6357;
+    color: #4d6070;
     background: #efece4;
     border-style: dashed;
-    border-color: #8a8578;
+    border-color: #5f7080;
     box-shadow: none;
     rotate: 2.5deg;
   }
-  .nn-dead .nn-label { color: #8a8578; }
+  .nn-dead .nn-label { color: #5f7080; }
   .nn-dead .nn-title {
-    text-decoration: line-through 2px rgba(194, 64, 27, 0.6);
+    text-decoration: line-through 2px rgba(200, 55, 45, 0.6);
   }
   .nn-dead .nn-status {
     font-weight: 700;
-    color: #c2401b;
+    color: #c8372d;
     border-top-color: #cfc9bb;
   }
   .nn-x {
@@ -249,8 +249,8 @@ const projectsNode = projectsSummary(await getProjects());
     height: 22px;
     font: 700 12px 'JetBrains Mono', monospace;
     color: #fff;
-    background: #c2401b;
-    border: 2px solid #1a1712;
+    background: #c8372d;
+    border: 2px solid #14283a;
     border-radius: 50%;
   }
 
@@ -271,21 +271,21 @@ const projectsNode = projectsSummary(await getProjects());
   /* SVG is filled by the script, so its children need :global() */
   .nf-wires :global(.wire) {
     fill: none;
-    stroke: #3c3a34;
+    stroke: #2b3f50;
     stroke-width: 2.5;
     stroke-linecap: round;
   }
   .nf-wires :global(.wire-dead) { stroke: #a39d8f; }
-  .nf-wires :global(.plug) { fill: #1a1712; }
-  .nf-wires :global(.plug-dead) { fill: #8a8578; }
+  .nf-wires :global(.plug) { fill: #14283a; }
+  .nf-wires :global(.plug-dead) { fill: #5f7080; }
   .nf-wires :global(.pulse) { fill: #3fdd8f; }
   .nf-wires :global(.cut-label) {
     font: 700 9px 'JetBrains Mono', monospace;
     letter-spacing: 0.06em;
-    fill: #c2401b;
+    fill: #c8372d;
   }
   .nf-wires :global(.fray line) {
-    stroke: #3c3a34;
+    stroke: #2b3f50;
     stroke-width: 1.6;
     stroke-linecap: round;
   }
@@ -296,7 +296,7 @@ const projectsNode = projectsSummary(await getProjects());
   }
   .nf-wires :global(.s1) { stroke: #f0b429; }
   .nf-wires :global(.s2) { stroke: #3fdd8f; }
-  .nf-wires :global(.s3) { stroke: #c2401b; }
+  .nf-wires :global(.s3) { stroke: #c8372d; }
   .nf-wires :global(.glow) { fill: #f0b429; opacity: 0; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -348,12 +348,12 @@ const projectsNode = projectsSummary(await getProjects());
     }
     .ln > .t { display: block; }
   }
-  .t { color: #5a5346; }
+  .t { color: #8fa1ae; }
   .lv-e { color: #ee8575; font-weight: 700; }
   .msg { word-break: break-all; }
   .path {
     color: #f2ecdf;
-    background: #3a3428;
+    background: #2b3f50;
     padding: 0 4px;
     border-radius: 3px;
   }
