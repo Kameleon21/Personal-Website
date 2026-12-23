@@ -1,34 +1,32 @@
 ---
-import { hrefFor, NAV_ROUTES } from '../lib/routes';
+import { profile } from '../lib/profile';
+import { hrefFor, NAV } from '../lib/routes';
 
-const routes = NAV_ROUTES.map((route) => ({ label: route, href: hrefFor(route) }));
+const routes = NAV.map(({ label, route }) => ({
+  label,
+  href: hrefFor(route),
+  here: Astro.url.pathname.startsWith(hrefFor(route)),
+}));
 const home = hrefFor('/');
 const contact = hrefFor('/contact');
 ---
 
-<nav class="sticky top-0 z-[100] border-b-2 border-ink bg-paper/[.92] backdrop-blur-[6px]">
-  <div class="flex justify-between items-center py-3.5 px-5 sm:px-10 relative">
-    <a href={home} class="font-mono text-[13px] font-bold text-ink relative z-[102]">
-      kamil-system-design.md
-    </a>
+<nav class="sticky top-0 z-[100] bg-paper border-b-2 border-ink" aria-label="Site">
+  <div class="flex justify-between items-center h-[62px] px-5 sm:px-10 relative">
+    <a href={home} class="font-black text-[22px] tracking-tight text-ink relative z-[102]">{profile.name}</a>
 
     <!-- Desktop Navigation -->
-    <div class="hidden lg:flex gap-2 items-center">
+    <div class="hidden lg:flex gap-1 items-center">
       {routes.map((route) => (
-        <a href={route.href} class="nav-route">{route.label}</a>
+        <a href={route.href} class="nav-route" aria-current={route.here ? 'true' : undefined}>{route.label}</a>
       ))}
-      <a
-        href={contact}
-        class="font-mono text-xs font-bold bg-accent text-white px-4 py-[7px] rounded-md shadow-offset-sm hover:bg-ink transition-colors ml-2"
-      >
-        POST /contact
-      </a>
+      <a href={contact} class="font-bold bg-accent text-white px-4 py-2 rounded-md hover:bg-[#a92a21] ml-2">Work with me</a>
     </div>
 
     <!-- Hamburger Menu Button -->
     <button
       id="hamburger"
-      class="lg:hidden flex flex-col justify-center items-center w-10 h-10 relative focus:outline-none z-[102] gap-1"
+      class="lg:hidden flex flex-col justify-center items-center w-11 h-11 -mr-2 relative z-[102] gap-1"
       aria-label="Menu"
       aria-expanded="false"
     >
@@ -40,20 +38,15 @@ const contact = hrefFor('/contact');
     <!-- Mobile Navigation Menu -->
     <div
       id="mobile-menu"
-      class="fixed left-0 right-0 top-[58px] bg-paper border-b-2 border-ink z-[101] lg:hidden"
+      class="fixed left-0 right-0 top-[62px] bg-paper border-b-2 border-ink z-[101] lg:hidden"
       aria-hidden="true"
       inert
     >
-      <div class="flex flex-col px-5 py-4 gap-1">
+      <div class="flex flex-col px-5 pt-2 pb-5">
         {routes.map((route) => (
-          <a href={route.href} class="nav-route py-3 border-b border-dot">{route.label}</a>
+          <a href={route.href} class="py-3 border-b-2 border-ink font-bold text-lg">{route.label}</a>
         ))}
-        <a
-          href={contact}
-          class="font-mono text-xs font-bold bg-accent text-white px-4 py-3 rounded-md shadow-offset-sm text-center mt-3"
-        >
-          POST /contact
-        </a>
+        <a href={contact} class="font-bold bg-accent text-white px-4 py-3 rounded-md text-center mt-5">Work with me</a>
       </div>
     </div>
   </div>

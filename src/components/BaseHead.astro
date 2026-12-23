@@ -1,0 +1,76 @@
+---
+import { withBase } from '../lib/routes';
+import { ogImageFor } from '../lib/posts';
+import { profile } from '../lib/profile';
+
+export interface Props {
+	title?: string;
+	description?: string;
+	type?: 'website' | 'article';
+	pubDate?: Date;
+	noindex?: boolean;
+	/** Social card, root-relative like `/media/x/cover.png`; defaults to the site card. */
+	image?: string;
+	/** Browser toolbar colour on phones. */
+	themeColor?: string;
+}
+
+const {
+	title = "Kamil Rogozinski - Portfolio",
+	description = "Personal portfolio and blog of Kamil Rogozinski",
+	type = 'website',
+	pubDate,
+	noindex = false,
+	image,
+	themeColor = "#fffdf6",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(ogImageFor({ image }), Astro.site);
+const ogImageAlt = image ? title : "Kamil Rogozinski, software engineer in Waterford, above a small painted harbour";
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={withBase('/favicon.ico')} />
+<link rel="icon" type="image/svg+xml" sizes="any" href={withBase('/favicon.svg')} />
+<link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content={themeColor} />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={profile.name} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+{!image && (
+	<>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	</>
+)}
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:site_name" content="Kamil Rogozinski Portfolio" />
+{type === 'article' && pubDate && (
+	<meta property="article:published_time" content={pubDate.toISOString()} />
+)}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+<!-- Canonical URL, feeds -->
+<link rel="canonical" href={canonicalURL} />
+<link rel="alternate" type="application/rss+xml" title="Kamil Rogozinski Blog" href={withBase('/rss.xml')} />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />

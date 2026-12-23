@@ -1,0 +1,24 @@
+---
+/**
+ * One section of the harbour page. In the harbour it slides in at the side;
+ * on the plain page it is an ordinary section.
+ */
+interface Props {
+  id: string;
+  title: string;
+  /** The menu item to highlight, when it isn't this panel's own. */
+  menu?: string;
+}
+
+const { id, title, menu = id } = Astro.props;
+const Heading = menu === id ? 'h2' : 'h3';
+---
+
+<section class="panel" id={id} data-menu={menu} aria-labelledby={`${id}-title`}>
+  <Heading class="title" id={`${id}-title`} tabindex="-1">{title}</Heading>
+  <slot />
+  <div class="onward harbour-only">
+    <slot name="onward" />
+    <a href="#harbour">Back to the harbour</a>
+  </div>
+</section>

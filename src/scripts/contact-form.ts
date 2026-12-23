@@ -1,104 +1,51 @@
-interface FormElements extends HTMLFormControlsCollection {
-  name: HTMLInputElement;
-  email: HTMLInputElement;
-  message: HTMLTextAreaElement;
-  botcheck: HTMLInputElement;
-}
+import { profile } from '../lib/profile';
 
-interface ContactForm extends HTMLFormElement {
-  elements: FormElements;
-}
+type Kind = 'sending' | 'sent' | 'failed';
 
+const FAILED = `That didn't send. Please try again, or email me at ${profile.email}.`;
+
+/**
+ * Sends the contact form without leaving the page. If this script never
+ * runs, the form still posts normally and the browser does the checking.
+ */
 export function initContactForm() {
-  const form = document.getElementById("contact-form") as ContactForm;
-  const result = document.getElementById("form-result");
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const result = document.querySelector<HTMLElement>('#form-result');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (!form || !result || !button) return;
+  form.noValidate = true;
 
-  if (!form || !result) return;
+  const say = (kind: Kind, message: string) => {
+    result.dataset.kind = kind;
+    result.textContent = message;
+    result.hidden = false;
+  };
 
-  // Form submission handler
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    form.classList.add("was-validated");
-
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    form.classList.add('tried');
     if (!form.checkValidity()) {
-      const firstInvalid = form.querySelector<HTMLElement>(":invalid");
-      firstInvalid?.focus();
+      form.querySelector<HTMLElement>(':invalid')?.focus();
       return;
     }
 
-    const formData = new FormData(form);
-    const object = Object.fromEntries(formData);
-    const json = JSON.stringify(object);
-
-    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    const originalButtonText = submitButton?.innerHTML || 'Send Message';
-
-    // Show loading state
-    setLoadingState(true, submitButton);
-    showMessage("Sending your message...", "info");
-
+    button.disabled = true;
+    say('sending', 'Sending your message...');
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: json,
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-
-      const responseData = await response.json();
-
-      if (response.status === 200) {
-        showMessage("Thank you for your message! I'll get back to you within 24 hours.", "success");
-        form.reset();
-        form.classList.remove("was-validated");
-      } else {
-        showMessage(responseData.message || "Something went wrong!", "error");
-      }
+      if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+      form.reset();
+      form.classList.remove('tried');
+      say('sent', "Thank you, your message is on its way. I'll get back to you within 24 hours.");
     } catch (error) {
-      showMessage("Something went wrong! Please try again later.", "error");
+      console.error(error);
+      say('failed', FAILED);
     } finally {
-      // Reset loading state
-      setLoadingState(false, submitButton, originalButtonText);
-
-      // Hide message after 5 seconds for success
-      setTimeout(() => {
-        const currentMessage = result.querySelector('.msg-success');
-        if (currentMessage) {
-          result.classList.add('hidden');
-        }
-      }, 5000);
+      button.disabled = false;
     }
   });
-
-  function setLoadingState(loading: boolean, button: HTMLButtonElement | null, originalText?: string) {
-    if (!button) return;
-
-    if (loading) {
-      button.disabled = true;
-      button.innerHTML = 'Sending...';
-      button.classList.add('opacity-60', 'cursor-not-allowed');
-    } else {
-      button.disabled = false;
-      button.innerHTML = originalText || 'Send Message';
-      button.classList.remove('opacity-60', 'cursor-not-allowed');
-    }
-  }
-
-  function showMessage(message: string, type: 'error' | 'success' | 'info') {
-    if (!result) return;
-
-    const borderColor = type === 'error' ? 'border-accent' : type === 'success' ? 'border-ghgreen' : 'border-dot';
-    const textColor = type === 'error' ? 'text-accent' : type === 'success' ? 'text-ghgreen' : 'text-muted';
-    const msgClass = type === 'success' ? 'msg-success' : '';
-
-    const box = document.createElement('div');
-    box.className = ['border-2', borderColor, textColor, msgClass, 'p-4 font-mono text-xs rounded-lg bg-white']
-      .filter(Boolean)
-      .join(' ');
-    box.textContent = message;
-    result.replaceChildren(box);
-    result.classList.remove('hidden');
-  }
 }

@@ -2,7 +2,7 @@
 .menu-line {
   width: 24px;
   height: 2px;
-  background: #1a1712;
+  background: #14283a;
   transition: transform 0.2s ease, opacity 0.18s ease;
 }
 
